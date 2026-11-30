@@ -27,50 +27,50 @@
             "iOS": {
                 "27.3": {
                     "type": "beta",
-                    "beta": 2,
-                    "build": "24C5049f"
+                    "beta": 3,
+                    "build": "24C5058a"
                 }
             },
             "iPadOS": {
                 "27.3": {
                     "type": "beta",
-                    "beta": 2,
-                    "build": "24C5049f"
+                    "beta": 3,
+                    "build": "24C5058a"
                 }
             },
             "macOS": {
                 "27.3": {
                     "type": "beta",
-                    "beta": 2,
-                    "build": "26C5047e"
+                    "beta": 3,
+                    "build": "26C5056a"
                 },
                 "26.7.4": {
                     "type": "RC",
-                    "build": "25G422"
+                    "build": "25G424"
                 },
                 "15.8.4": {
                     "type": "RC",
-                    "build": "24H319"
+                    "build": "24H322"
                 }
             },
             "tvOS": {
                 "27.3": {
                     "type": "beta",
-                    "build": "24K5298d"
+                    "build": "24K5307a"
                 }
             },
             "visionOS": {
                 "27.3": {
                     "type": "beta",
-                    "beta": 2,
-                    "build": "24N5298d"
+                    "beta": 3,
+                    "build": "24N5307a"
                 }
             },
             "watchOS": {
                 "27.3": {
                     "type": "beta",
-                    "beta": 2,
-                    "build": "24S5296d"
+                    "beta": 3,
+                    "build": "24S5304a"
                 }
             }
         },
