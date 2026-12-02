@@ -2,11 +2,13 @@ import copy
 
 from helpers_test import read_examples
 
+import helpers.pallas as pallas
 import helpers.run_errors as run_errors
 import post.pallas_beta_releases as pallas_beta_releases
 import post.pallas_stable_releases as pallas_stable_releases
 from helpers.posted_file import PostedFile
 from post.pallas_stable_releases import StableRelease
+from release import Release
 
 examples = read_examples("posts_pallas")
 
@@ -164,3 +166,26 @@ def test_pallas_beta_releases_older_than_stable() -> None:
     beta_releases = pallas_beta_releases.get_new(assets, stable_releases, latest_stable_versions)
 
     assert [release.name for release in beta_releases] == ["macOS 15.8.4 RC (24H319)", "iOS 28 beta 1 (25A5279m)"]
+
+
+def test_pallas_sort_releases() -> None:
+    """Verify releases are sorted by OS name, then by version descending."""
+    releases = [
+        Release.from_pallas("macOS", "15.8.4", "RC (24H322)"),
+        Release.from_pallas("iOS", "27.3", "beta 3 (24C5058a)"),
+        Release.from_pallas("macOS", "27.3", "beta 3 (26C5056a)"),
+        Release.from_pallas("macOS", "9.2"),
+        Release.from_pallas("macOS", "26.7.4", "RC (25G424)"),
+        Release.from_pallas("macOS", "10.15"),
+    ]
+
+    pallas.sort_releases(releases)
+
+    assert [release.name for release in releases] == [
+        "iOS 27.3 beta 3 (24C5058a)",
+        "macOS 27.3 beta 3 (26C5056a)",
+        "macOS 26.7.4 RC (25G424)",
+        "macOS 15.8.4 RC (24H322)",
+        "macOS 10.15",
+        "macOS 9.2",
+    ]

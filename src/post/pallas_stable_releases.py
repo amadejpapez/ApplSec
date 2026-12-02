@@ -139,7 +139,7 @@ def get_new(latest_versions: dict[str, dict[str, str]]) -> list[Release]:
         for major, version in latest.items():
             if major not in posted or pallas.split_version_into_key(version) > pallas.split_version_into_key(posted[major]):
                 posted[major] = version
-                new_releases.append(Release.from_name(f"{os_name} {version}"))
+                new_releases.append(Release.from_pallas(os_name, version))
 
     return new_releases
 
@@ -157,7 +157,7 @@ def format_releases(releases: list[Release]) -> list[str]:
 
     post_text = []
 
-    releases.sort(key=lambda x: (x.name.lower()))
+    pallas.sort_releases(releases)
 
     for release in releases:
         post_text.append(f"{release.emoji} {release.name}\n")

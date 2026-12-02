@@ -43,6 +43,8 @@ class Release:
         num_of_zero_days: int,
         num_entries_added: int,
         num_entries_updated: int,
+        os_name: str = "",
+        version: str = "",
     ):
         self.name = name
         self.emoji = emoji
@@ -54,6 +56,8 @@ class Release:
         self.num_of_zero_days = num_of_zero_days
         self.num_entries_added = num_entries_added
         self.num_entries_updated = num_entries_updated
+        self.os_name = os_name
+        self.version = version
 
     def get_format_num_of_bugs(self) -> str:
         if self.num_of_bugs > 1:
@@ -129,9 +133,10 @@ class Release:
         )
 
     @staticmethod
-    def from_name(name: str) -> Release:
-        """Return a release known only by its name, as from Pallas, which has no security content."""
-        return Release(name, Release.parse_emoji(name), "", "", "", {}, 0, 0, 0, 0)
+    def from_pallas(os_name: str, version: str, label: str = "") -> Release:
+        name = f"{os_name} {version} {label}".strip()
+
+        return Release(name, Release.parse_emoji(name), "", "", "", {}, 0, 0, 0, 0, os_name=os_name, version=version)
 
     @staticmethod
     def parse_name(release_row: list[lxml.html.HtmlElement]) -> str:

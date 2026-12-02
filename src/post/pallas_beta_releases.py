@@ -242,7 +242,7 @@ def get_new(beta_assets: list[tuple[str, dict]], stable_releases: list[StableRel
         posted[version] = record
 
         label = record["type"] if "beta" not in record else f"{record['type']} {record['beta']}"
-        beta_releases.append(Release.from_name(f"{os_name} {version} {label} ({record['build']})"))
+        beta_releases.append(Release.from_pallas(os_name, version, f"{label} ({record['build']})"))
 
     return beta_releases
 
@@ -260,7 +260,7 @@ def format_releases(releases: list[Release]) -> list[str]:
 
     post_text = []
 
-    releases.sort(key=lambda x: (x.name.lower()))
+    pallas.sort_releases(releases)
 
     for release in releases:
         post_text.append(f"{release.emoji} {release.name}\n")
