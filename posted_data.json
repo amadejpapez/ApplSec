@@ -26,51 +26,46 @@
         "beta_releases": {
             "iOS": {
                 "27.3": {
-                    "type": "beta",
-                    "beta": 3,
-                    "build": "24C5058a"
+                    "type": "RC",
+                    "build": "24C65"
                 }
             },
             "iPadOS": {
                 "27.3": {
-                    "type": "beta",
-                    "beta": 3,
-                    "build": "24C5058a"
+                    "type": "RC",
+                    "build": "24C65"
                 }
             },
             "macOS": {
                 "27.3": {
-                    "type": "beta",
-                    "beta": 3,
-                    "build": "26C5056a"
+                    "type": "RC",
+                    "build": "26C60"
                 },
                 "26.7.4": {
                     "type": "RC",
-                    "build": "25G424"
+                    "build": "25G429"
                 },
                 "15.8.4": {
                     "type": "RC",
-                    "build": "24H322"
+                    "build": "24H326"
                 }
             },
             "tvOS": {
                 "27.3": {
-                    "type": "beta",
-                    "build": "24K5307a"
+                    "type": "RC",
+                    "build": "24K6311"
                 }
             },
             "visionOS": {
                 "27.3": {
-                    "type": "beta",
-                    "beta": 3,
-                    "build": "24N5307a"
+                    "type": "RC",
+                    "build": "24N310"
                 }
             },
             "watchOS": {
                 "27.3": {
-                    "type": "beta",
-                    "beta": 3,
-                    "build": "24S5304a"
+                    "type": "RC",
+                    "build": "24S309"
                 }
             }
         },
