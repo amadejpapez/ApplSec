@@ -159,6 +159,17 @@ _DEVICE_TARGETS: list[DeviceTarget] = [
             "3796f01d-bf07-45c2-8df6-ad7300055ed9",  # 27
         ],
     ),
+    # HomePod Software (audioOS) - active beta OS series is 27
+    DeviceTarget(
+        name="HomePod Software",
+        product_type="AudioAccessory11,1",  # HomePod mini 2 (2026)
+        hw_model="B525AP",
+        product_version="27.0",
+        build_version="24J361",
+        beta_audiences=[
+            "377d5d3a-03bc-41ae-b1d9-96694d79d5c3",  # 27
+        ],
+    ),
 ]
 
 
