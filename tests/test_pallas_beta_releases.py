@@ -1,5 +1,8 @@
 import copy
+import json
+import os
 
+import pytest
 from helpers_test import read_examples
 
 import helpers.pallas as pallas
@@ -22,6 +25,57 @@ def test_pallas_beta_download() -> None:
     os_names = {target.name for target in pallas_beta_releases._DEVICE_TARGETS}
 
     assert {os_name for os_name, _ in pallas_beta_releases.get_beta_updates()} == os_names
+
+
+@pytest.fixture(scope="module")
+def live_betas() -> tuple[dict, dict]:
+    """Return unreleased betas the live bot posted, from the posted_data_json branch CI checks out, and ones offered now."""
+    path = "posted_data_json/posted_data.json"
+    if not os.path.exists(path):
+        pytest.skip(f"{path} is missing")
+
+    with open(path, "r", encoding="utf-8") as file:
+        posted = json.load(file)["posts"]["beta_releases"]
+
+    stable = pallas_stable_releases.get_stable_releases()
+    latest = pallas_stable_releases.get_latest_versions(stable)
+
+    PostedFile.reset()
+    pallas_beta_releases.get_new(pallas_beta_releases.get_beta_updates(), stable, latest)
+    offered = PostedFile.data["posts"]["beta_releases"]
+    assert run_errors.errors == []
+
+    def unreleased(betas: dict) -> dict:
+        return {
+            (os_name, version): record
+            for os_name, versions in betas.items()
+            for version, record in versions.items()
+            if not pallas_beta_releases._is_older_than_stable(latest, os_name, version)
+        }
+
+    return unreleased(posted), unreleased(offered)
+
+
+def _missing(expected: dict, actual: dict) -> list[str]:
+    """Return releases in expected that are not in actual with the same or a later build."""
+    return [
+        f"{os_name} {version} {record}"
+        for (os_name, version), record in expected.items()
+        if (os_name, version) not in actual
+        or pallas_beta_releases._get_beta_key(actual[(os_name, version)]) < pallas_beta_releases._get_beta_key(record)
+    ]
+
+
+def test_pallas_beta_posted_still_offered(live_betas: tuple[dict, dict]) -> None:
+    """Verify posted betas are still offered to our device targets, so changing them does not lose one."""
+    posted, offered = live_betas
+    assert _missing(posted, offered) == []
+
+
+def test_pallas_beta_offered_all_posted(live_betas: tuple[dict, dict]) -> None:
+    """Verify betas offered to our device targets were posted, so the live bot did not miss one."""
+    posted, offered = live_betas
+    assert _missing(offered, posted) == []
 
 
 def test_decode_response() -> None:

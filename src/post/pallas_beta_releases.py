@@ -35,21 +35,32 @@ class DeviceTarget:
 
 
 # Devices we request betas for, we only get betas for these devices
-# Use devices that run the oldest major and still get the newest one, as a device released with a newer major
-# cannot report the older one, and one dropped from a newer major does not get its betas
+# For beta releases Apple ships releases of an older major only to devices dropped from the newest one, like iPadOS 26.7.4
+# which is only offered to iPads that cannot run 27, so those OSes have a second target with such a device
 _DEVICE_TARGETS: list[DeviceTarget] = [
+    # iOS - active beta OS series are 18, 26 and 27
     DeviceTarget(
         name="iOS",
-        product_type="iPhone17,1",  # iPhone 16 Pro (2024)
-        hw_model="D93AP",
+        product_type="iPhone18,1",  # iPhone 17 Pro (2025)
+        hw_model="V53AP",
+        product_version="26.0",
+        build_version="23A341",
+        beta_audiences=[
+            "a5f921db-50af-448c-8f7e-3f093ca2c954",  # 27
+            "da1941f6-9822-4347-b771-fb09c3509052",  # 26, as 27 did not drop any iPhones
+        ],
+    ),
+    DeviceTarget(
+        name="iOS",
+        product_type="iPhone11,2",  # iPhone XS (2018), dropped from 26
+        hw_model="D321AP",
         product_version="18.0",
         build_version="22A3354",
         beta_audiences=[
-            "a5f921db-50af-448c-8f7e-3f093ca2c954",  # 27
-            "da1941f6-9822-4347-b771-fb09c3509052",  # 26
             "9953ae7e-ec38-48d6-9d3c-5c1a15a536dc",  # 18.x
         ],
     ),
+    # iPadOS - active beta OS series are 18, 26 and 27
     DeviceTarget(
         name="iPadOS",
         product_type="iPad16,3",  # iPad Pro 11" M4 (2024)
@@ -59,9 +70,29 @@ _DEVICE_TARGETS: list[DeviceTarget] = [
         beta_audiences=[
             "a5f921db-50af-448c-8f7e-3f093ca2c954",  # 27
             "da1941f6-9822-4347-b771-fb09c3509052",  # 26
+        ],
+    ),
+    DeviceTarget(
+        name="iPadOS",
+        product_type="iPad8,1",  # iPad Pro 11" (2018), dropped from 27
+        hw_model="J317AP",
+        product_version="18.0",
+        build_version="22A3354",
+        beta_audiences=[
+            "da1941f6-9822-4347-b771-fb09c3509052",  # 26
+        ],
+    ),
+    DeviceTarget(
+        name="iPadOS",
+        product_type="iPad7,11",  # iPad 7th generation (2019), dropped from 26
+        hw_model="J171AP",
+        product_version="18.0",
+        build_version="22A3354",
+        beta_audiences=[
             "9953ae7e-ec38-48d6-9d3c-5c1a15a536dc",  # 18.x
         ],
     ),
+    # macOS - active beta OS series are 15, 26 and 27
     DeviceTarget(
         name="macOS",
         product_type="Mac15,3",  # MacBook Pro 14" M3 (2023)
@@ -75,6 +106,7 @@ _DEVICE_TARGETS: list[DeviceTarget] = [
             "98df7800-8378-4469-93bf-5912da21a1e1",  # 15
         ],
     ),
+    # tvOS - active beta OS series are 26 and 27
     DeviceTarget(
         name="tvOS",
         product_type="AppleTV14,1",  # Apple TV 4K 3rd generation (2022)
@@ -83,32 +115,48 @@ _DEVICE_TARGETS: list[DeviceTarget] = [
         build_version="22J357",
         beta_audiences=[
             "6ca2978e-e976-48b5-9b85-cba646d5dea8",  # 27
+        ],
+    ),
+    DeviceTarget(
+        name="tvOS",
+        product_type="AppleTV6,2",  # Apple TV 4K 1st generation (2017), dropped from 27
+        hw_model="J105aAP",
+        product_version="18.0",
+        build_version="22J357",
+        beta_audiences=[
             "69cc7bd5-9ff2-4f5e-8b4f-30955542a81d",  # 26
-            "98847ed4-1c37-445c-9e7b-5b95d29281f2",  # 18
+        ],
+    ),
+    # watchOS - active beta OS series are 26 and 27
+    DeviceTarget(
+        name="watchOS",
+        product_type="Watch7,17",  # Apple Watch Series 11 (2025)
+        hw_model="N227sAP",
+        product_version="26.0",
+        build_version="23R354",
+        beta_audiences=[
+            "973a069a-8d0c-4247-8239-9493f14ee56e",  # 27
         ],
     ),
     DeviceTarget(
         name="watchOS",
-        product_type="Watch7,1",  # Apple Watch Series 9 (2023)
-        hw_model="N207sAP",
+        product_type="Watch6,14",  # Apple Watch Series 8 (2022), dropped from 27
+        hw_model="N197sAP",
         product_version="11.0",
         build_version="22R349",
         beta_audiences=[
-            "973a069a-8d0c-4247-8239-9493f14ee56e",  # 27
             "e73d2741-8003-45cd-b909-86b9840f2ea2",  # 26
-            "23d7265b-1000-47cf-8d0a-07144942db9e",  # 11
         ],
     ),
+    # visionOS - active beta OS series is 27
     DeviceTarget(
         name="visionOS",
-        product_type="RealityDevice14,1",  # Apple Vision Pro (2024)
-        hw_model="N301AP",
-        product_version="2.0",
-        build_version="22N320",
+        product_type="RealityDevice17,1",  # Apple Vision Pro M5 (2025)
+        hw_model="N301aAP",
+        product_version="26.6.1",
+        build_version="23O780",
         beta_audiences=[
             "3796f01d-bf07-45c2-8df6-ad7300055ed9",  # 27
-            "6cc62786-ab10-4911-bbc3-ebb7815972f6",  # 26
-            "0bef3239-79ad-4d2a-99c3-2c05df2becf8",  # 2
         ],
     ),
 ]

@@ -19,6 +19,13 @@ jobs:
         # https://code.forgejo.org/actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Checkout posted_data_json
+        # https://code.forgejo.org/actions/checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: posted_data_json
+          path: posted_data_json
+
       - name: Cache venv
         id: venv-cache
         # https://code.forgejo.org/actions/cache
