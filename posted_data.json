@@ -24,6 +24,12 @@
     "details_available_soon": [],
     "posts": {
         "beta_releases": {
+            "HomePod Software": {
+                "27.3": {
+                    "type": "RC",
+                    "build": "24K311"
+                }
+            },
             "iOS": {
                 "27.3": {
                     "type": "RC",
