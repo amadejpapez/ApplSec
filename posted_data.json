@@ -21,9 +21,7 @@
         "CVE-2026-20700",
         "CVE-2026-86950"
     ],
-    "details_available_soon": [
-        "HomeView Software 27.3"
-    ],
+    "details_available_soon": [],
     "posts": {
         "beta_releases": {
             "HomePod Software": {
@@ -132,14 +130,6 @@
             }
         },
         "new_sec_content": [
-            "macOS Golden Gate 27.0.1",
-            "iOS and iPadOS 26.7.1",
-            "iOS and iPadOS 27.0.1",
-            "iOS 27.1",
-            "tvOS 26.6.1",
-            "Safari 27.2",
-            "visionOS 27.2",
-            "watchOS 27.2",
             "tvOS 27.2",
             "macOS Sequoia 15.8.2",
             "macOS Tahoe 26.7.2",
@@ -161,12 +151,20 @@
             "tvOS 27.2.1",
             "HomeView Software 27.2.1",
             "HomeView Software 27.2.2",
-            "HomeView Software 27.3"
+            "HomeView Software 27.3",
+            "visionOS 27.3",
+            "watchOS 27.3",
+            "tvOS 27.3",
+            "macOS Sequoia 15.8.4",
+            "macOS Tahoe 26.7.4",
+            "macOS Golden Gate 27.3",
+            "iOS and iPadOS 26.7.4",
+            "iOS and iPadOS 27.3"
         ],
         "ios_modules": [
-            "iOS and iPadOS 27",
             "iOS and iPadOS 27.2",
-            "iOS and iPadOS 27.2.1"
+            "iOS and iPadOS 27.2.1",
+            "iOS and iPadOS 27.3"
         ],
         "zero_days": {},
         "yearly_report": []
