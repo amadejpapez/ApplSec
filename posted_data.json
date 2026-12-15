@@ -25,18 +25,33 @@
     "posts": {
         "beta_releases": {
             "HomePod Software": {
+                "27.4": {
+                    "type": "beta",
+                    "beta": 1,
+                    "build": "24K5531f"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "24K311"
                 }
             },
             "iOS": {
+                "27.4": {
+                    "type": "beta",
+                    "beta": 1,
+                    "build": "24D5036h"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "24C65"
                 }
             },
             "iPadOS": {
+                "27.4": {
+                    "type": "beta",
+                    "beta": 1,
+                    "build": "24D5036h"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "24C65"
@@ -47,13 +62,26 @@
                 }
             },
             "macOS": {
+                "27.4": {
+                    "type": "beta",
+                    "beta": 1,
+                    "build": "26D5036g"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "26C60"
                 },
+                "26.7.5": {
+                    "type": "beta",
+                    "build": "25G5511b"
+                },
                 "26.7.4": {
                     "type": "RC",
                     "build": "25G429"
+                },
+                "15.8.5": {
+                    "type": "beta",
+                    "build": "24H5411b"
                 },
                 "15.8.4": {
                     "type": "RC",
@@ -61,18 +89,32 @@
                 }
             },
             "tvOS": {
+                "27.4": {
+                    "type": "beta",
+                    "build": "24K5531f"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "24K6311"
                 }
             },
             "visionOS": {
+                "27.4": {
+                    "type": "beta",
+                    "beta": 1,
+                    "build": "24N5531g"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "24N310"
                 }
             },
             "watchOS": {
+                "27.4": {
+                    "type": "beta",
+                    "beta": 1,
+                    "build": "24S5531e"
+                },
                 "27.3": {
                     "type": "RC",
                     "build": "24S309"
