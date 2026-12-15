@@ -52,8 +52,6 @@
     },
     "stable_releases_post": [
         "🎉 NEW STABLE RELEASES 🎉\n\n",
-        "🔊 HomePod Software 27.2.1\n",
-        "🏠 HomeView Software 27.2.1\n",
         "📱 iOS 27.2.1\n",
         "📱 iOS 26.7.3\n",
         "📱 iOS 12.5.8\n",
@@ -61,7 +59,9 @@
         "💻 macOS 27.2.1\n",
         "📺 tvOS 27.2.1\n",
         "🥽 visionOS 27\n",
-        "⌚ watchOS 27.2.1\n"
+        "⌚ watchOS 27.2.1\n",
+        "🔊 HomePod Software 27.2.1\n",
+        "🏠 HomeView Software 27.2.1\n"
     ],
     "beta_releases_post": [
         "🧪 NEW BETA RELEASES 🧪\n\n",

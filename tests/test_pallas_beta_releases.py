@@ -223,8 +223,11 @@ def test_pallas_beta_releases_older_than_stable() -> None:
 
 
 def test_pallas_sort_releases() -> None:
-    """Verify releases are sorted by OS name, then by version descending."""
+    """Verify releases are sorted by OS name, then by version descending, with HomePod and HomeView last."""
     releases = [
+        Release.from_pallas("HomeView Software", "27.3"),
+        Release.from_pallas("HomePod Software", "27.3"),
+        Release.from_pallas("watchOS", "27.3"),
         Release.from_pallas("macOS", "15.8.4", "RC (24H322)"),
         Release.from_pallas("iOS", "27.3", "beta 3 (24C5058a)"),
         Release.from_pallas("macOS", "27.3", "beta 3 (26C5056a)"),
@@ -242,4 +245,7 @@ def test_pallas_sort_releases() -> None:
         "macOS 15.8.4 RC (24H322)",
         "macOS 10.15",
         "macOS 9.2",
+        "watchOS 27.3",
+        "HomePod Software 27.3",
+        "HomeView Software 27.3",
     ]

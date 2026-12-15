@@ -17,6 +17,6 @@ def split_version_into_key(version: str) -> tuple[int, ...]:
 
 
 def sort_releases(releases: list[Release]) -> None:
-    """Sort releases by OS name, then by version descending: "macOS 27.3" before "macOS 26.7.4"."""
+    """Sort releases by OS name, then by version descending: "macOS 27.3" before "macOS 26.7.4". HomePod and HomeView are last."""
     releases.sort(key=lambda x: split_version_into_key(x.version), reverse=True)
-    releases.sort(key=lambda x: x.os_name.lower())
+    releases.sort(key=lambda x: (x.os_name.startswith("Home"), x.os_name.lower()))
