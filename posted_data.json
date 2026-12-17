@@ -172,7 +172,6 @@
             }
         },
         "new_sec_content": [
-            "macOS Tahoe 26.7.2",
             "macOS Golden Gate 27.2",
             "iOS and iPadOS 18.7.11",
             "iOS and iPadOS 26.7.2",
@@ -201,7 +200,8 @@
             "iOS and iPadOS 26.7.4",
             "iOS and iPadOS 27.3",
             "Xcode 27.3",
-            "Safari 27.3"
+            "Safari 27.3",
+            "iPadOS 26.7.4"
         ],
         "ios_modules": [
             "iOS and iPadOS 27.2",
