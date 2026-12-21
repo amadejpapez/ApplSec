@@ -1,6 +1,5 @@
 {
     "zero_days": [
-        "CVE-2023-41061",
         "CVE-2023-41992",
         "CVE-2023-41991",
         "CVE-2023-41993",
@@ -19,7 +18,8 @@
         "CVE-2025-14174",
         "CVE-2025-43529",
         "CVE-2026-20700",
-        "CVE-2026-86950"
+        "CVE-2026-86950",
+        "CVE-2026-145459"
     ],
     "details_available_soon": [],
     "posts": {
@@ -172,20 +172,6 @@
             }
         },
         "new_sec_content": [
-            "macOS Golden Gate 27.2",
-            "iOS and iPadOS 18.7.11",
-            "iOS and iPadOS 26.7.2",
-            "iOS and iPadOS 27.2",
-            "Xcode 27.2",
-            "visionOS 27.2.1",
-            "watchOS 26.6.1",
-            "watchOS 27.2.1",
-            "macOS Sequoia 15.8.3",
-            "macOS Tahoe 26.7.3",
-            "macOS Golden Gate 27.2.1",
-            "iOS and iPadOS 18.7.12",
-            "iOS and iPadOS 26.7.3",
-            "iOS and iPadOS 27.2.1",
             "HomeView Software 27.2",
             "tvOS 27.2.1",
             "HomeView Software 27.2.1",
@@ -201,14 +187,30 @@
             "iOS and iPadOS 27.3",
             "Xcode 27.3",
             "Safari 27.3",
-            "iPadOS 26.7.4"
+            "iPadOS 26.7.4",
+            "HomePod Software 27.3.1",
+            "HomeView Software 27.3.1",
+            "visionOS 27.3.1",
+            "watchOS 26.6.2",
+            "watchOS 27.3.1",
+            "tvOS 27.3.1",
+            "macOS Sonoma 14.8.10",
+            "macOS Sequoia 15.8.5",
+            "macOS Tahoe 26.7.5",
+            "macOS Golden Gate 27.3.1",
+            "iPadOS 17.7.12",
+            "iOS and iPadOS 18.7.13",
+            "iPadOS 26.7.5",
+            "iOS and iPadOS 27.3.1"
         ],
         "ios_modules": [
-            "iOS and iPadOS 27.2",
             "iOS and iPadOS 27.2.1",
-            "iOS and iPadOS 27.3"
+            "iOS and iPadOS 27.3",
+            "iOS and iPadOS 27.3.1"
         ],
-        "zero_days": {},
+        "zero_days": {
+            "iOS and iPadOS 27.3.1": 1
+        },
         "yearly_report": []
     }
 }
