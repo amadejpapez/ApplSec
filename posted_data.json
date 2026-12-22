@@ -39,7 +39,7 @@
                 "27.4": {
                     "type": "beta",
                     "beta": 1,
-                    "build": "24D5036h"
+                    "build": "24D5036l"
                 },
                 "27.3": {
                     "type": "RC",
@@ -50,7 +50,7 @@
                 "27.4": {
                     "type": "beta",
                     "beta": 1,
-                    "build": "24D5036h"
+                    "build": "24D5036l"
                 },
                 "27.3": {
                     "type": "RC",
@@ -65,11 +65,15 @@
                 "27.4": {
                     "type": "beta",
                     "beta": 1,
-                    "build": "26D5036g"
+                    "build": "26D5036l"
                 },
                 "27.3": {
                     "type": "RC",
                     "build": "26C60"
+                },
+                "26.7.6": {
+                    "type": "beta",
+                    "build": "25G5511c"
                 },
                 "26.7.5": {
                     "type": "beta",
@@ -78,6 +82,10 @@
                 "26.7.4": {
                     "type": "RC",
                     "build": "25G429"
+                },
+                "15.8.6": {
+                    "type": "beta",
+                    "build": "24H5411c"
                 },
                 "15.8.5": {
                     "type": "beta",
@@ -91,7 +99,7 @@
             "tvOS": {
                 "27.4": {
                     "type": "beta",
-                    "build": "24K5531f"
+                    "build": "24K5531l"
                 },
                 "27.3": {
                     "type": "RC",
